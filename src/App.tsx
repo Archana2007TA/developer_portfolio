@@ -1,4 +1,4 @@
-﻿import heroBg from './assets/img_hero_bg.jpg';
+import heroBg from './assets/img_hero_bg.jpg';
 import chronoImg from './assets/img_project_chronoshield.jpg';
 import mineImg from './assets/img_project_minesafe.jpg';
 import vanaImg from './assets/img_project_vanarakshak.jpg';
