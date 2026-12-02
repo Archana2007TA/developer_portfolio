@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Archana Portfolio</string>
+    <string name="hero_status_badge">OPEN TO INTERNSHIPS &amp; COLLABORATION</string>
+    <string name="developer_name">Archana T A</string>
+    <string name="developer_role">Computer Science &amp; Full-Stack / AI-ML Engineering Student</string>
+    <string name="developer_bio">Engineering student at REVA University building spatial-ML prediction engines, AI wildlife conservation platforms, real-time computer vision safety systems, and modern full-stack web applications.</string>
+    <string name="cta_view_projects">View Projects</string>
+    <string name="cta_resume">Download / View Resume</string>
+    <string name="section_hero">Overview</string>
+    <string name="section_education">Education</string>
+    <string name="section_skills">Skills</string>
+    <string name="section_projects">Projects</string>
+    <string name="section_resume">Resume</string>
+    <string name="section_contact">Contact</string>
+    <string name="contact_email">archanata207@gmail.com</string>
+    <string name="contact_github_url">https://github.com/Archana2007TA</string>
+    <string name="contact_linkedin_url">https://www.linkedin.com/in/archana-ta</string>
+    <string name="cd_hero_background">Abstract topographic spatial data grid background</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_close_modal">Close dialog</string>
+</resources>
