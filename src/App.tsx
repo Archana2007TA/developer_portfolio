@@ -1,10 +1,9 @@
 ﻿import fsafeImg from "./assets/img_project_fsafe.png";
 
-interface HackathonProject {
+interface ProjectItem {
     id: string;
     title: string;
-    eventBadge: string;
-    tagline: string;
+    category: string;
     description: string;
     stack: string[];
     image?: string;
@@ -12,90 +11,67 @@ interface HackathonProject {
     liveUrl?: string;
 }
 
-interface EducationItem {
-    degree: string;
-    institution: string;
-    location: string;
-    period: string;
-    focus: string;
-}
-
-interface SkillGroup {
-    category: string;
-    items: string[];
-}
-
-const EDUCATION: EducationItem[] = [
-    {
-        degree: "B.Tech in Artificial Intelligence and Machine Learning (AIML)",
-        institution: "REVA University",
-        location: "Bengaluru, India",
-        period: "Pursuing",
-        focus: "AI/ML, Data Structures & Algorithms, Object-Oriented Programming, Database Systems, Web Development",
-    },
-];
-
-const SKILLS: SkillGroup[] = [
-    {
-        category: "Languages",
-        items: ["Python", "TypeScript", "JavaScript", "C", "Java", "Kotlin", "SQL"],
-    },
-    {
-        category: "Frontend & Full-Stack",
-        items: ["React", "Vite", "HTML5", "CSS3", "Supabase", "FastAPI", "Flask"],
-    },
-    {
-        category: "AI / ML & Data",
-        items: ["Computer Vision", "YOLO / OpenCV", "Scikit-learn", "Data Analysis & Visualization"],
-    },
-    {
-        category: "Tools & DevOps",
-        items: ["Git & GitHub", "Docker", "VS Code", "Vercel", "Render"],
-    },
-];
-
-const HACKATHON_PROJECTS: HackathonProject[] = [
+const PROJECTS: ProjectItem[] = [
     {
         id: "fsafe",
         title: "Fsafe — Safety Campus",
-        eventBadge: "Hackathon Project",
-        tagline: "Campus Safety & Incident Alert Platform",
+        category: "Hackathon Prototype",
         description:
-            "Real-time campus safety and incident-reporting platform built for student safety alerts, SOS support, and Safe Walk coordination.",
+            "Campus safety and incident-reporting web platform built for student safety alerts, SOS support, and real-time campus safety coordination.",
         stack: ["React", "Vite", "Supabase", "Campus Safety"],
         image: fsafeImg,
         repoUrl: "https://github.com/ANTOJERRIN/Fsafe.git",
         liveUrl: "https://fsafe.onrender.com/",
     },
     {
-        id: "minesafe_vision",
-        title: "MineSafe Vision",
-        eventBadge: "Smart India Hackathon (SIH)",
-        tagline: "Open-Cast Mining Fog & Obstacle Alert System",
+        id: "chronoshield",
+        title: "ChronoShield",
+        category: "AI & Spatial Analytics",
         description:
-            "Driver assistance and safety alert prototype for foggy open-cast mining zones using object detection, visibility checks, and hazard warnings.",
-        stack: ["Python", "Computer Vision", "Object Detection", "Safety Alerts"],
+            "Urban climate intelligence and spatial prediction engine that forecasts street-level heat islands and PM2.5 pollution spikes using road-network graphs and geospatial modeling.",
+        stack: ["Python", "GeoPandas", "LightGBM", "PyTorch", "FastAPI", "PostGIS", "Leaflet.js"],
         repoUrl: "https://github.com/Archana2007TA",
     },
     {
         id: "vanarakshak",
         title: "Vanarakshak",
-        eventBadge: "IdeateBLR '26",
-        tagline: "AI Forest Monitoring & Wildlife Protection System",
+        category: "IdeateBLR '26 Prototype",
         description:
-            "Forest monitoring and wildlife sanctuary safety solution combining vision-based detection, telemetry, and rapid alert workflows.",
-        stack: ["Python", "Computer Vision", "Web & Cloud", "Wildlife Conservation"],
+            "AI-powered forest monitoring and wildlife sanctuary management system combining acoustic anomaly alerts, camera-trap detection, and real-time zone risk visualization.",
+        stack: ["AI Risk Scoring", "Acoustic Monitoring", "Camera Trap CV", "Interactive Zone Map"],
         repoUrl: "https://github.com/Archana2007TA",
     },
     {
-        id: "chronoshield",
-        title: "ChronoShield",
-        eventBadge: "Project / Concept",
-        tagline: "Urban Microclimate & PM2.5 Spatial Prediction Engine",
+        id: "minesafe",
+        title: "MineSafe Vision",
+        category: "Smart India Hackathon",
         description:
-            "Spatial prediction engine modeling urban heat and PM2.5 air quality patterns across city grids with interactive visual overlays.",
-        stack: ["Python", "FastAPI", "Scikit-learn", "Spatial Analytics", "React"],
+            "AI driver-assistance prototype for open-cast mining vehicles featuring fog visibility detection, obstacle and vehicle collision warnings, and ESP32 sensor integration.",
+        stack: ["Computer Vision", "YOLO", "Time-to-Collision", "ESP32 Sensors", "Vercel"],
         repoUrl: "https://github.com/Archana2007TA",
+    },
+];
+
+const SKILL_GROUPS = [
+    {
+        title: "Programming Languages",
+        accent: "#38bdf8",
+        skills: ["Python", "C", "JavaScript (ES6+)", "TypeScript", "SQL"],
+    },
+    {
+        title: "Frontend Development",
+        accent: "#38bdf8",
+        skills: ["React", "HTML5", "CSS3", "Responsive Design", "Leaflet.js"],
+    },
+    {
+        title: "Backend & Databases",
+        accent: "#38bdf8",
+        skills: ["Node.js", "Express.js", "FastAPI", "MySQL", "PostgreSQL", "Supabase", "MongoDB"],
+    },
+    {
+        title: "Tools & Cloud",
+        accent: "#38bdf8",
+        skills: ["Git", "GitHub", "Vercel", "VS Code", "Linux / Bash"],
     },
 ];
 
@@ -104,79 +80,223 @@ export default function App() {
         <div
             style={{
                 minHeight: "100vh",
-                backgroundColor: "#090d16",
+                backgroundColor: "#060911",
                 color: "#f8fafc",
                 fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-                lineHeight: 1.6,
             }}
         >
-            <main style={{ maxWidth: 1000, margin: "0 auto", padding: "3rem 1.5rem" }}>
-                {/* Header / Intro */}
-                <header style={{ marginBottom: "3rem", borderBottom: "1px solid #1e293b", paddingBottom: "2rem" }}>
-                    <p style={{ margin: "0 0 0.5rem", color: "#38bdf8", fontWeight: 600, fontSize: 14 }}>
-                        AI &amp; ML · Full-Stack Web · Hackathons
-                    </p>
-                    <h1 style={{ margin: "0 0 0.5rem", color: "#ffffff", fontSize: "2.25rem" }}>Archana T A</h1>
-                    <p style={{ margin: 0, color: "#cbd5e1", fontSize: "1.05rem" }}>
-                        B.Tech AIML student building practical AI, full-stack web applications, and safety-focused hackathon solutions.
-                    </p>
-                </header>
+            {/* Top Navigation Bar */}
+            <header
+                style={{
+                    position: "sticky",
+                    top: 0,
+                    zIndex: 20,
+                    backgroundColor: "rgba(6, 9, 17, 0.92)",
+                    borderBottom: "1px solid #162033",
+                    backdropFilter: "blur(8px)",
+                }}
+            >
+                <div
+                    style={{
+                        maxWidth: 1120,
+                        margin: "0 auto",
+                        padding: "1rem 1.5rem",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: "1rem",
+                    }}
+                >
+                    <a href="#top" style={{ textDecoration: "none", fontWeight: 700, fontSize: "1.1rem", color: "#ffffff" }}>
+                        Archana <span style={{ color: "#38bdf8" }}>T A</span>
+                    </a>
+                    <nav style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", fontSize: "0.92rem" }}>
+                        <a href="#about" style={{ color: "#cbd5e1", textDecoration: "none" }}>About</a>
+                        <a href="#education" style={{ color: "#cbd5e1", textDecoration: "none" }}>Education</a>
+                        <a href="#skills" style={{ color: "#cbd5e1", textDecoration: "none" }}>Skills</a>
+                        <a href="#projects" style={{ color: "#cbd5e1", textDecoration: "none" }}>Projects</a>
+                        <a href="#resume" style={{ color: "#cbd5e1", textDecoration: "none" }}>Resume</a>
+                        <a href="#contact" style={{ color: "#cbd5e1", textDecoration: "none" }}>Contact</a>
+                    </nav>
+                </div>
+            </header>
 
-                {/* Education Section */}
-                <section style={{ marginBottom: "3rem" }}>
-                    <h2 style={{ margin: "0 0 1rem", color: "#ffffff", fontSize: "1.5rem" }}>Education</h2>
-                    <div style={{ display: "grid", gap: "1rem" }}>
-                        {EDUCATION.map((edu) => (
+            <main id="top" style={{ maxWidth: 1120, margin: "0 auto", padding: "3rem 1.5rem 4rem" }}>
+                {/* Hero / About Section */}
+                <section id="about" style={{ marginBottom: "4.5rem" }}>
+                    <div
+                        style={{
+                            display: "inline-block",
+                            backgroundColor: "#0c192e",
+                            border: "1px solid #17325c",
+                            color: "#38bdf8",
+                            padding: "0.35rem 0.85rem",
+                            borderRadius: 999,
+                            fontSize: "0.85rem",
+                            fontWeight: 500,
+                            marginBottom: "1.25rem",
+                        }}
+                    >
+                        Computer Science &amp; Engineering · Full-Stack &amp; AI/ML Builder
+                    </div>
+
+                    <h1 style={{ margin: "0 0 1rem", fontSize: "clamp(2.25rem, 5vw, 3.5rem)", fontWeight: 800, color: "#ffffff", lineHeight: 1.1 }}>
+                        Hi, I&apos;m <span style={{ color: "#38bdf8" }}>Archana T A</span>
+                    </h1>
+
+                    <p style={{ margin: "0 0 1.75rem", maxWidth: 740, color: "#cbd5e1", fontSize: "1.1rem", lineHeight: 1.65 }}>
+                        3rd-semester B.Tech Computer Science &amp; Engineering student at REVA University passionate about building clean
+                        full-stack web applications, geospatial &amp; computer-vision prototypes, and strong algorithmic foundations in
+                        Python, C, and SQL.
+                    </p>
+
+                    <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap", marginBottom: "2.25rem" }}>
+                        <a
+                            href="#projects"
+                            style={{
+                                backgroundColor: "#2563eb",
+                                color: "#ffffff",
+                                padding: "0.7rem 1.25rem",
+                                borderRadius: 8,
+                                textDecoration: "none",
+                                fontWeight: 600,
+                                fontSize: "0.95rem",
+                            }}
+                        >
+                            View Featured Projects
+                        </a>
+                        <a
+                            href="https://github.com/Archana2007TA"
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                                backgroundColor: "#0d1526",
+                                border: "1px solid #1e2d4a",
+                                color: "#e2e8f0",
+                                padding: "0.7rem 1.25rem",
+                                borderRadius: 8,
+                                textDecoration: "none",
+                                fontWeight: 600,
+                                fontSize: "0.95rem",
+                            }}
+                        >
+                            GitHub Profile
+                        </a>
+                    </div>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
+                        {[
+                            { label: "CORE FOCUS", value: "Full-Stack & AI/ML" },
+                            { label: "HACKATHONS", value: "SIH, IdeateBLR '26 & Fsafe" },
+                            { label: "PROBLEM SOLVING", value: "DSA & SQL Practice" },
+                            { label: "DEPLOYMENTS", value: "Vercel & Supabase" },
+                        ].map((stat) => (
                             <div
-                                key={edu.institution}
+                                key={stat.label}
                                 style={{
-                                    backgroundColor: "#0f172a",
-                                    border: "1px solid #1e293b",
-                                    borderRadius: 12,
-                                    padding: "1.25rem",
+                                    backgroundColor: "#0c1322",
+                                    border: "1px solid #182338",
+                                    borderRadius: 10,
+                                    padding: "1.1rem 1.2rem",
                                 }}
                             >
-                                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
-                                    <h3 style={{ margin: 0, color: "#ffffff", fontSize: "1.125rem" }}>{edu.degree}</h3>
-                                    <span style={{ color: "#94a3b8", fontSize: 14 }}>{edu.period}</span>
+                                <div style={{ fontSize: "0.72rem", letterSpacing: "0.08em", color: "#64748b", fontWeight: 700, marginBottom: "0.35rem" }}>
+                                    {stat.label}
                                 </div>
-                                <p style={{ margin: "0.35rem 0 0.5rem", color: "#38bdf8", fontWeight: 500 }}>
-                                    {edu.institution} — {edu.location}
-                                </p>
-                                <p style={{ margin: 0, color: "#cbd5e1", fontSize: 14 }}>{edu.focus}</p>
+                                <div style={{ fontSize: "1rem", fontWeight: 700, color: "#f8fafc" }}>{stat.value}</div>
                             </div>
                         ))}
                     </div>
                 </section>
 
-                {/* Skills Section */}
-                <section style={{ marginBottom: "3rem" }}>
-                    <h2 style={{ margin: "0 0 1rem", color: "#ffffff", fontSize: "1.5rem" }}>Skills</h2>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
-                        {SKILLS.map((group) => (
+                {/* Education & Training Section */}
+                <section id="education" style={{ marginBottom: "4.5rem" }}>
+                    <h2 style={{ margin: "0 0 1.4rem", fontSize: "1.75rem", fontWeight: 700, color: "#ffffff" }}>
+                        Education &amp; Training
+                    </h2>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.25rem" }}>
+                        <div
+                            style={{
+                                backgroundColor: "#0c1322",
+                                border: "1px solid #182338",
+                                borderRadius: 12,
+                                padding: "1.5rem",
+                            }}
+                        >
+                            <div style={{ color: "#38bdf8", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.45rem" }}>
+                                Undergraduate Degree
+                            </div>
+                            <h3 style={{ margin: "0 0 0.35rem", fontSize: "1.2rem", color: "#ffffff" }}>
+                                B.Tech in Computer Science &amp; Engineering
+                            </h3>
+                            <div style={{ color: "#94a3b8", fontSize: "0.92rem", marginBottom: "0.85rem" }}>
+                                REVA University, Bengaluru
+                            </div>
+                            <p style={{ margin: 0, color: "#cbd5e1", fontSize: "0.94rem", lineHeight: 1.6 }}>
+                                Coursework in Data Structures &amp; Algorithms, C &amp; Python Programming, Database Management Systems
+                                (MySQL), Web Technologies, and Discrete Mathematics.
+                            </p>
+                        </div>
+
+                        <div
+                            style={{
+                                backgroundColor: "#0c1322",
+                                border: "1px solid #182338",
+                                borderRadius: 12,
+                                padding: "1.5rem",
+                            }}
+                        >
+                            <div style={{ color: "#38bdf8", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.45rem" }}>
+                                Hands-On Development
+                            </div>
+                            <h3 style={{ margin: "0 0 0.35rem", fontSize: "1.2rem", color: "#ffffff" }}>
+                                Full-Stack Web Development Internship
+                            </h3>
+                            <div style={{ color: "#94a3b8", fontSize: "0.92rem", marginBottom: "0.85rem" }}>
+                                Codomax Digital Solutions · 2026
+                            </div>
+                            <p style={{ margin: 0, color: "#cbd5e1", fontSize: "0.94rem", lineHeight: 1.6 }}>
+                                Built and deployed responsive full-stack applications including DevBlog with REST APIs, Supabase
+                                authentication, PostgreSQL CRUD operations, and Vercel hosting.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Technical Skills Section */}
+                <section id="skills" style={{ marginBottom: "4.5rem" }}>
+                    <h2 style={{ margin: "0 0 1.4rem", fontSize: "1.75rem", fontWeight: 700, color: "#ffffff" }}>
+                        Technical Skills
+                    </h2>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1.15rem" }}>
+                        {SKILL_GROUPS.map((group) => (
                             <div
-                                key={group.category}
+                                key={group.title}
                                 style={{
-                                    backgroundColor: "#0f172a",
-                                    border: "1px solid #1e293b",
+                                    backgroundColor: "#0c1322",
+                                    border: "1px solid #182338",
                                     borderRadius: 12,
-                                    padding: "1.25rem",
+                                    padding: "1.35rem",
                                 }}
                             >
-                                <h3 style={{ margin: "0 0 0.75rem", color: "#ffffff", fontSize: "1rem" }}>{group.category}</h3>
-                                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                                    {group.items.map((item) => (
+                                <h3 style={{ margin: "0 0 0.9rem", fontSize: "1rem", fontWeight: 700, color: group.accent }}>
+                                    {group.title}
+                                </h3>
+                                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                                    {group.skills.map((skill) => (
                                         <span
-                                            key={item}
+                                            key={skill}
                                             style={{
-                                                backgroundColor: "#1e293b",
+                                                backgroundColor: "#141f35",
+                                                border: "1px solid #223252",
                                                 color: "#e2e8f0",
-                                                padding: "0.25rem 0.6rem",
+                                                padding: "0.3rem 0.65rem",
                                                 borderRadius: 6,
-                                                fontSize: 13,
+                                                fontSize: "0.84rem",
                                             }}
                                         >
-                                            {item}
+                                            {skill}
                                         </span>
                                     ))}
                                 </div>
@@ -185,74 +305,83 @@ export default function App() {
                     </div>
                 </section>
 
-                {/* Hackathons & Projects Section */}
-                <section>
-                    <h2 style={{ margin: "0 0 1rem", color: "#ffffff", fontSize: "1.5rem" }}>Hackathons &amp; Projects</h2>
-                    <div style={{ display: "grid", gap: "1.5rem" }}>
-                        {HACKATHON_PROJECTS.map((project) => (
+                {/* Featured Projects & Hackathons Section */}
+                <section id="projects" style={{ marginBottom: "4.5rem" }}>
+                    <h2 style={{ margin: "0 0 0.4rem", fontSize: "1.75rem", fontWeight: 700, color: "#ffffff" }}>
+                        Featured Projects &amp; Hackathons
+                    </h2>
+                    <p style={{ margin: "0 0 1.5rem", color: "#94a3b8", fontSize: "0.98rem" }}>
+                        Selected hackathon prototypes and engineering builds combining AI, spatial intelligence, campus safety, and web development.
+                    </p>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.25rem" }}>
+                        {PROJECTS.map((project) => (
                             <article
                                 key={project.id}
                                 style={{
-                                    backgroundColor: "#0f172a",
-                                    border: "1px solid #1e293b",
+                                    backgroundColor: "#0c1322",
+                                    border: "1px solid #182338",
                                     borderRadius: 12,
-                                    padding: "1.25rem",
+                                    overflow: "hidden",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    justifyContent: "space-between",
                                 }}
                             >
-                                {project.image && (
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        style={{
-                                            width: "100%",
-                                            maxHeight: 280,
-                                            objectFit: "cover",
-                                            borderRadius: 8,
-                                            marginBottom: "1rem",
-                                        }}
-                                    />
-                                )}
-                                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "0.25rem" }}>
-                                    <h3 style={{ margin: 0, color: "#ffffff", fontSize: "1.25rem" }}>{project.title}</h3>
-                                    <span
-                                        style={{
-                                            backgroundColor: "#172554",
-                                            color: "#93c5fd",
-                                            border: "1px solid #1d4ed8",
-                                            padding: "0.15rem 0.55rem",
-                                            borderRadius: 999,
-                                            fontSize: 12,
-                                            fontWeight: 600,
-                                        }}
-                                    >
-                                        {project.eventBadge}
-                                    </span>
+                                <div>
+                                    {project.image && (
+                                        <img
+                                            src={project.image}
+                                            alt={project.title}
+                                            style={{ width: "100%", height: 185, objectFit: "cover", display: "block" }}
+                                        />
+                                    )}
+                                    <div style={{ padding: "1.25rem" }}>
+                                        <div style={{ color: "#38bdf8", fontSize: "0.8rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+                                            {project.category}
+                                        </div>
+                                        <h3 style={{ margin: "0 0 0.55rem", fontSize: "1.15rem", fontWeight: 700, color: "#ffffff" }}>
+                                            {project.title}
+                                        </h3>
+                                        <p style={{ margin: "0 0 1rem", color: "#cbd5e1", fontSize: "0.9rem", lineHeight: 1.55 }}>
+                                            {project.description}
+                                        </p>
+                                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                                            {project.stack.map((tech) => (
+                                                <span
+                                                    key={tech}
+                                                    style={{
+                                                        backgroundColor: "#141f35",
+                                                        border: "1px solid #223252",
+                                                        color: "#cbd5e1",
+                                                        padding: "0.22rem 0.55rem",
+                                                        borderRadius: 5,
+                                                        fontSize: "0.78rem",
+                                                    }}
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
-                                <p style={{ margin: "0 0 0.6rem", color: "#94a3b8", fontSize: 14 }}>{project.tagline}</p>
-                                <p style={{ margin: "0 0 0.9rem", color: "#e2e8f0" }}>{project.description}</p>
-                                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", marginBottom: "1rem" }}>
-                                    {project.stack.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            style={{
-                                                backgroundColor: "#1e293b",
-                                                color: "#f1f5f9",
-                                                padding: "0.25rem 0.6rem",
-                                                borderRadius: 6,
-                                                fontSize: 13,
-                                            }}
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                                <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
-                                    <a href={project.repoUrl} target="_blank" rel="noreferrer" style={{ color: "#60a5fa", fontWeight: 500 }}>
-                                        GitHub Repository
+
+                                <div
+                                    style={{
+                                        padding: "0.85rem 1.25rem 1.15rem",
+                                        borderTop: "1px solid #141e30",
+                                        display: "flex",
+                                        gap: "1rem",
+                                        flexWrap: "wrap",
+                                        fontSize: "0.86rem",
+                                    }}
+                                >
+                                    <a href={project.repoUrl} target="_blank" rel="noreferrer" style={{ color: "#60a5fa", textDecoration: "none", fontWeight: 600 }}>
+                                        GitHub →
                                     </a>
                                     {project.liveUrl && (
-                                        <a href={project.liveUrl} target="_blank" rel="noreferrer" style={{ color: "#38bdf8", fontWeight: 500 }}>
-                                            Live Demo
+                                        <a href={project.liveUrl} target="_blank" rel="noreferrer" style={{ color: "#38bdf8", textDecoration: "none", fontWeight: 600 }}>
+                                            Live Demo →
                                         </a>
                                     )}
                                 </div>
@@ -260,7 +389,107 @@ export default function App() {
                         ))}
                     </div>
                 </section>
+
+                {/* Resume & Achievements Section */}
+                <section
+                    id="resume"
+                    style={{
+                        marginBottom: "3.5rem",
+                        backgroundColor: "#0c1322",
+                        border: "1px solid #182338",
+                        borderRadius: 12,
+                        padding: "1.75rem",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: "1.25rem",
+                    }}
+                >
+                    <div style={{ maxWidth: 680 }}>
+                        <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.5rem", fontWeight: 700, color: "#ffffff" }}>
+                            Resume &amp; Achievements
+                        </h2>
+                        <p style={{ margin: 0, color: "#cbd5e1", fontSize: "0.95rem", lineHeight: 1.6 }}>
+                            Includes B.Tech CSE coursework at REVA University, Codomax Full-Stack Web Development Internship, Fsafe
+                            Safety Campus, IdeateBLR &apos;26 &amp; Smart India Hackathon prototypes, and consistent DSA practice on
+                            LeetCode and HackerRank.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={() => window.print()}
+                        style={{
+                            backgroundColor: "#0284c7",
+                            color: "#ffffff",
+                            border: "none",
+                            borderRadius: 8,
+                            padding: "0.7rem 1.2rem",
+                            fontWeight: 600,
+                            fontSize: "0.9rem",
+                            cursor: "pointer",
+                        }}
+                    >
+                        Print / Save Resume PDF
+                    </button>
+                </section>
+
+                {/* Contact Section */}
+                <section id="contact" style={{ marginBottom: "2.5rem" }}>
+                    <h2 style={{ margin: "0 0 0.45rem", fontSize: "1.6rem", fontWeight: 700, color: "#ffffff" }}>Contact</h2>
+                    <p style={{ margin: "0 0 1.25rem", color: "#94a3b8", fontSize: "0.96rem" }}>
+                        Open to software engineering internships, hackathon collaborations, and full-stack or AI/ML projects.
+                    </p>
+                    <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap" }}>
+                        <a
+                            href="https://github.com/Archana2007TA"
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                                backgroundColor: "#0c1322",
+                                border: "1px solid #1e2d4a",
+                                color: "#38bdf8",
+                                padding: "0.65rem 1.1rem",
+                                borderRadius: 8,
+                                textDecoration: "none",
+                                fontWeight: 600,
+                                fontSize: "0.9rem",
+                            }}
+                        >
+                            GitHub: github.com/Archana2007TA
+                        </a>
+                        <a
+                            href="https://github.com/Archana2007TA/developer_portfolio"
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                                backgroundColor: "#0c1322",
+                                border: "1px solid #1e2d4a",
+                                color: "#e2e8f0",
+                                padding: "0.65rem 1.1rem",
+                                borderRadius: 8,
+                                textDecoration: "none",
+                                fontWeight: 600,
+                                fontSize: "0.9rem",
+                            }}
+                        >
+                            Portfolio Source Repository
+                        </a>
+                    </div>
+                </section>
             </main>
+
+            <footer
+                style={{
+                    borderTop: "1px solid #141e30",
+                    padding: "1.4rem 1.5rem",
+                    textAlign: "center",
+                    color: "#64748b",
+                    fontSize: "0.84rem",
+                }}
+            >
+                © 2026 Archana T A · Built with React, TypeScript &amp; Vite
+            </footer>
         </div>
     );
 }
