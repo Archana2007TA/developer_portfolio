@@ -54,15 +54,30 @@ const PROJECTS: Project[] = [
 
 export default function App() {
     return (
-        <main style={{ fontFamily: "system-ui, sans-serif", maxWidth: 960, margin: "0 auto", padding: "2rem" }}>
-            <h1>Archana T A</h1>
-            <p>Computer Science &amp; Full-Stack / AI-ML Engineering Student</p>
+        <main
+            style={{
+                fontFamily: "system-ui, sans-serif",
+                maxWidth: 960,
+                margin: "0 auto",
+                padding: "2rem",
+                color: "#f8fafc",
+                backgroundColor: "#090d16",
+                minHeight: "100vh",
+            }}
+        >
+            <h1 style={{ color: "#ffffff" }}>Archana T A</h1>
+            <p style={{ color: "#cbd5e1" }}>Computer Science &amp; Full-Stack / AI-ML Engineering Student</p>
 
             <section style={{ display: "grid", gap: "1.5rem", marginTop: "2rem" }}>
                 {PROJECTS.map((project) => (
                     <article
                         key={project.id}
-                        style={{ border: "1px solid #cbd5e1", borderRadius: 12, padding: "1.25rem" }}
+                        style={{
+                            border: "1px solid #1e293b",
+                            backgroundColor: "#0f172a",
+                            borderRadius: 12,
+                            padding: "1.25rem",
+                        }}
                     >
                         {project.image && (
                             <img
@@ -71,22 +86,31 @@ export default function App() {
                                 style={{ width: "100%", maxHeight: 260, objectFit: "cover", borderRadius: 8, marginBottom: "1rem" }}
                             />
                         )}
-                        <h2 style={{ margin: "0 0 0.25rem" }}>{project.title}</h2>
-                        <p style={{ margin: "0 0 0.75rem", color: "#475569" }}>{project.tagline}</p>
-                        <p style={{ margin: "0 0 0.75rem" }}>{project.description}</p>
+                        <h2 style={{ margin: "0 0 0.25rem", color: "#ffffff" }}>{project.title}</h2>
+                        <p style={{ margin: "0 0 0.75rem", color: "#94a3b8" }}>{project.tagline}</p>
+                        <p style={{ margin: "0 0 0.75rem", color: "#e2e8f0" }}>{project.description}</p>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1rem" }}>
                             {project.tags.map((tag) => (
-                                <span key={tag} style={{ background: "#f1f5f9", padding: "0.25rem 0.6rem", borderRadius: 6, fontSize: 13 }}>
+                                <span
+                                    key={tag}
+                                    style={{
+                                        background: "#1e293b",
+                                        color: "#f1f5f9",
+                                        padding: "0.25rem 0.6rem",
+                                        borderRadius: 6,
+                                        fontSize: 13,
+                                    }}
+                                >
                                     {tag}
                                 </span>
                             ))}
                         </div>
                         <div style={{ display: "flex", gap: "1rem" }}>
-                            <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                            <a href={project.repoUrl} target="_blank" rel="noreferrer" style={{ color: "#60a5fa" }}>
                                 GitHub Repo
                             </a>
                             {project.liveUrl && (
-                                <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                                <a href={project.liveUrl} target="_blank" rel="noreferrer" style={{ color: "#60a5fa" }}>
                                     Live Demo (Vercel)
                                 </a>
                             )}
