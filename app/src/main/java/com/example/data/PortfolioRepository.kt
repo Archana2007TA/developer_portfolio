@@ -110,6 +110,29 @@ object PortfolioRepository {
 
     val projects = listOf(
         ProjectItem(
+            id = "fsafe",
+            title = "Fsafe — Safety Campus",
+            tagline = "Campus Safety & Incident Alert Platform",
+            shortDescription = "Real-time campus safety and incident reporting system designed to keep university environments secure with instant alerts and emergency coordination.",
+            fullOverview = "Fsafe (Safety Campus) provides students and campus response teams with direct channels for real-time safety alerts, emergency SOS dispatch, Safe Walk escorts, and geolocated hazard reporting across university grounds.",
+            category = ProjectCategory.FULL_STACK,
+            tags = listOf("React", "Vite", "Supabase", "Campus Safety", "Real-Time Alerts"),
+            highlights = listOf(
+                "Built live-alert incident reporting platform with rapid student-responder communication workflows.",
+                "Designed responsive emergency SOS and location-aware escort assistance features.",
+                "Deployed functional web interface with collaborative team members on Vercel.",
+            ),
+            architectureSteps = listOf(
+                "Student / Responder Web App -> React + Vite",
+                "Backend & Database Layer -> Supabase Real-Time Auth & Storage",
+                "Continuous Deployment -> Vercel & GitHub",
+            ),
+            impactMetric = "Live Campus Safety System",
+            repoUrl = "https://github.com/ANTOJERRIN/Fsafe.git",
+            liveLabel = "https://fsafe.onrender.com/",
+            imageRes = R.drawable.img_project_fsafe,
+        ),
+        ProjectItem(
             id = "chronoshield",
             title = "ChronoShield",
             tagline = "Urban Heat & PM2.5 Spatial Prediction Engine",
