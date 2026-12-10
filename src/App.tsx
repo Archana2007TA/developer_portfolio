@@ -1,4 +1,7 @@
 ﻿import fsafeImg from "./assets/img_project_fsafe.png";
+import chronoImg from "./assets/img_project_chronoshield.jpg";
+import vanaImg from "./assets/img_project_vanarakshak.jpg";
+import mineImg from "./assets/img_project_minesafe.jpg";
 
 interface ProjectItem {
     id: string;
@@ -30,6 +33,7 @@ const PROJECTS: ProjectItem[] = [
         description:
             "Urban climate intelligence and spatial prediction engine that forecasts street-level heat islands and PM2.5 pollution spikes using road-network graphs and geospatial modeling.",
         stack: ["Python", "GeoPandas", "LightGBM", "PyTorch", "FastAPI", "PostGIS", "Leaflet.js"],
+        image: chronoImg,
         repoUrl: "https://github.com/Archana2007TA",
     },
     {
@@ -39,6 +43,7 @@ const PROJECTS: ProjectItem[] = [
         description:
             "AI-powered forest monitoring and wildlife sanctuary management system combining acoustic anomaly alerts, camera-trap detection, and real-time zone risk visualization.",
         stack: ["AI Risk Scoring", "Acoustic Monitoring", "Camera Trap CV", "Interactive Zone Map"],
+        image: vanaImg,
         repoUrl: "https://github.com/Archana2007TA",
     },
     {
@@ -48,6 +53,7 @@ const PROJECTS: ProjectItem[] = [
         description:
             "AI driver-assistance prototype for open-cast mining vehicles featuring fog visibility detection, obstacle and vehicle collision warnings, and ESP32 sensor integration.",
         stack: ["Computer Vision", "YOLO", "Time-to-Collision", "ESP32 Sensors", "Vercel"],
+        image: mineImg,
         repoUrl: "https://github.com/Archana2007TA",
     },
 ];
